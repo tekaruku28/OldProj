@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login + CRUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>        </h1>
+
+  <!-- Auth -->
+  <div id="auth">
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input id="logUser" placeholder="Username" /><br />
+      <input id="logPass" type="password" placeholder="Password" /><br /><br />
+      <button onclick="login()">Login</button><br /><br /><br />
+      <p><button onclick="showRegister()">No account yet? Register Here</button></p>
+    </div>
+    <div id="registerForm" style="display:none;">
+      <h2>Register</h2>
+      <input id="regUser" placeholder="Username" />
+      <input id="regPass" type="password" placeholder="Password" />
+      <button onclick="register()">Register</button>
+      <p><button onclick="showLogin()">Already have an account? Login Here</button></p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" style="display:none;">
+    <h2>Welcome <span id="userDisplay"></span></h2>
+    <button onclick="logout()">Logout</button>
+
+    <div>
+      <button onclick="showBooking()">Booking</button>
+      <button onclick="showRecords()">View Records</button>
+    </div>
+
+    <div id="bookingSection" style="display:none; padding: 10px;">
+      <h3>Welcome to Travel Record System!</h3>
+      <p>Book your flight below.</p>
+      <h3>Book a Flight</h3>
+      <input id="fromCountry" placeholder="From Country" />
+      <input id="departureTime" type="datetime-local" placeholder="Departure Time" />
+      <input id="destination" placeholder="Destination" />
+      <input id="arrivalTime" type="datetime-local" placeholder="Arrival Time" />
+      <select id="planeType">
+        <option value="First Class">First Class</option>
+        <option value="Business Class">Business Class</option>
+        <option value="Premium Economy">Premium Economy</option>
+        <option value="Economy Class">Economy Class</option>
+      </select>
+      <input id="price" type="number" step="0.01" placeholder="Price" />
+      <button onclick="addRecord()">Book</button>
+    </div>
+
+    <div id="recordsSection" style="display:none;">
+      <h3>Your Travel Records</h3>
+      <table border="1" id="recordTable"></table>
+    </div>
+
+    <!-- View/Edit Modal -->
+    <div id="viewEditModal" style="display:none; background: #fff; border: 1px solid #ccc; padding: 20px; position: fixed; top: 20%; left: 20%; width: 60%; box-shadow: 0 0 10px rgba(0,0,0,0.5);">
+      <h3 id="modalTitle"></h3>
+      <p><label>From Country: <input id="modalFromCountry" /></label></p>
+      <p><label>Departure Time: <input id="modalDepartureTime" type="datetime-local" /></label></p>
+      <p><label>Destination: <input id="modalDestination" /></label></p>
+      <p><label>Arrival Time: <input id="modalArrivalTime" type="datetime-local" /></label></p>
+      <p><label>Plane Type: <select id="modalPlaneType">
+        <option value="First Class">First Class</option>
+        <option value="Business Class">Business Class</option>
+        <option value="Premium Economy">Premium Economy</option>
+        <option value="Economy Class">Economy Class</option>
+      </select></label></p>
+      <p><label>Price: <input id="modalPrice" type="number" step="0.01" /></label></p>
+      <button id="saveBtn" onclick="saveRecord()">Save</button>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
